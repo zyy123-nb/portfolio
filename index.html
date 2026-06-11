@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZYY — 前端开发 · 作品集">
+  <title>ZYY · 前端开发作品集</title>
+  <style>
+    /* ====== Reset & Variables ====== */
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e0e0e0;
+      --text-muted: #888;
+      --accent: #ffb347;
+      --accent2: #ff6b6b;
+      --radius: 12px;
+      --max-width: 960px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ====== 导航栏 ====== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(15,15,15,0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 56px;
+    }
+    .nav-logo {
+      font-size: 18px; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #ff8c42);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 14px; color: var(--text-muted);
+      transition: color 0.25s; position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width 0.25s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta {
+      padding: 7px 18px; border-radius: 20px;
+      background: var(--accent); color: #111 !important;
+      font-size: 13px; font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,179,71,0.3); }
+    .nav-cta::after { display: none !important; }
+
+    /* 汉堡菜单（手机） */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+
+    /* ====== Hero ====== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 100px 24px 60px; max-width: var(--max-width); margin: 0 auto;
+    }
+    .hero-content { max-width: 620px; }
+    .hero-greeting {
+      font-size: 14px; color: var(--accent); letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .hero-name {
+      font-size: clamp(40px, 8vw, 64px); font-weight: 800;
+      line-height: 1.1; margin-bottom: 16px;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-title {
+      font-size: 18px; color: var(--text-muted); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-title .cursor {
+      display: inline-block; width: 2px; height: 20px;
+      background: var(--accent); animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    .hero-desc {
+      font-size: 15px; color: var(--text-muted);
+      line-height: 1.9; margin-bottom: 32px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 12px 28px; border-radius: 28px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 0.25s; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #111; }
+    .btn-primary:hover { box-shadow: 0 4px 24px rgba(255,179,71,0.35); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: #fff; transform: translateY(-2px); }
+
+    /* 装饰 */
+    .hero-visual {
+      position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,179,71,0.08) 0%, transparent 70%);
+      pointer-events: none; display: none;
+    }
+    @media (min-width: 900px) { .hero-visual { display: block; } }
+
+    /* ====== 关于我 ====== */
+    .section {
+      padding: 80px 24px; max-width: var(--max-width); margin: 0 auto;
+    }
+    .section-label {
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .section-title { font-size: 32px; font-weight: 700; margin-bottom: 40px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .about-text p { color: var(--text-muted); font-size: 15px; margin-bottom: 16px; }
+    .about-text .highlight { color: var(--accent); font-weight: 500; }
+
+    /* 技能标签 */
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      padding: 8px 18px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 13px; color: var(--text);
+      transition: all 0.25s; cursor: default;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .skill-tag.level-high { border-color: rgba(255,179,71,0.4); background: rgba(255,179,71,0.06); }
+
+    /* ====== 项目卡片 ====== */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+    }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-icon { font-size: 32px; margin-bottom: 14px; }
+    .project-name { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .project-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.7; }
+    .project-techs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .project-tech {
+      padding: 3px 10px; border-radius: 12px;
+      background: rgba(255,255,255,0.05); font-size: 11px;
+      color: var(--text-muted);
+    }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 13px; color: var(--accent); margin-top: 16px;
+      font-weight: 500; transition: gap 0.25s;
+    }
+    .project-link:hover { gap: 8px; }
+
+    /* ====== 页脚 ====== */
+    .footer {
+      text-align: center; padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--text-muted);
+    }
+
+    /* ====== 响应式 ====== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 导航栏 ========== -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">ZYY</a>
+    <ul class="nav-links">
+      <li><a href="#about" class="active">关于</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#timeline">历程</a></li>
+      <li><a href="#contact" class="nav-cta">联系我</a></li>
+    </ul>
+    <button class="hamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== Hero 首屏 ========== -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-greeting">👋 你好，我是</p>
+      <h1 class="hero-name">Z<span>YY</span></h1>
+      <p class="hero-title">
+        <span id="typewriter">计算机科学与技术</span><span class="cursor"></span>
+      </p>
+      <p class="hero-desc">
+        985 高校计算机科学与技术专业在读。<br>
+        扎实的计算机基础，熟悉前端开发与工程化实践。<br>
+        导师课题组核心成员，参与多个 Web 平台的开发与维护。
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">📂 查看作品</a>
+        <a href="#contact" class="btn btn-outline">💬 联系我</a>
+      </div>
+    </div>
+    <div class="hero-visual"></div>
+  </section>
+
+  <!-- ========== 关于我 ========== -->
+  <section class="section" id="about">
+    <p class="section-label">About</p>
+    <h2 class="section-title">关于我</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          就读于<span class="highlight"> 985 高校计算机科学与技术专业</span>，GPA 3.7/4.0，连续两年获得校级奖学金。
+        </p>
+        <p>
+          大二加入导师课题组，负责<span class="highlight"> Web 前端开发</span>方向。
+          独立完成了炉石卡组推荐站、云栖·江南餐厅官网等多个商业级前端项目，
+          注重代码质量与用户体验，追求像素级的设计还原。
+        </p>
+        <p>
+          课余时间热爱前端技术探索，独立完成了<span class="highlight">炉石卡组推荐站</span>等多个个人项目，
+          注重代码质量与用户体验，追求像素级的设计还原。
+        </p>
+      </div>
+      <div>
+        <p style="color:var(--text-muted);font-size:13px;margin-bottom:12px;">🛠️ 技术栈</p>
+        <div class="skill-tags">
+          <span class="skill-tag level-high">HTML5 & CSS3</span>
+          <span class="skill-tag level-high">JavaScript / ES6+</span>
+          <span class="skill-tag level-high">React</span>
+          <span class="skill-tag level-high">Next.js</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Prisma / SQL</span>
+          <span class="skill-tag">Git & GitHub</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">Figma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 项目展示 ========== -->
+  <section class="section" id="projects">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">项目作品</h2>
+    <div class="projects-grid">
+      <div class="project-card" onclick="window.open('https://zyy123-nb.github.io/hsdeck/','_blank')">
+        <div class="project-icon">🃏</div>
+        <h3 class="project-name">炉石卡组推荐站</h3>
+        <p class="project-desc">
+          炉石传说卡组推荐网站，包含 S/A/B 级卡组筛选、搜索、排序功能，暗色主题 UI。
+        </p>
+        <div class="project-techs">
+          <span class="project-tech">HTML</span>
+          <span class="project-tech">CSS</span>
+          <span class="project-tech">响应式</span>
+        </div>
+        <span class="project-link">查看项目 →</span>
+      </div>
+
+      <div class="project-card" onclick="window.open('https://zyy123-nb.github.io/yunqi-restaurant/','_blank')">
+        <div class="project-icon">🏮</div>
+        <h3 class="project-name">云栖·江南餐厅官网</h3>
+        <p class="project-desc">
+          高端江南私房菜餐厅官网，包含 27 道菜品菜单分类展示、在线预约系统（含表单验证）、食客评价轮播、空间画廊、联系方式与营业时间。
+        </p>
+        <div class="project-techs">
+          <span class="project-tech">HTML</span>
+          <span class="project-tech">CSS</span>
+          <span class="project-tech">JavaScript</span>
+          <span class="project-tech">响应式</span>
+          <span class="project-tech">表单验证</span>
+        </div>
+        <span class="project-link">查看项目 →</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">⚽</div>
+        <h3 class="project-name">2026 世界杯预测平台</h3>
+        <p class="project-desc">
+          Next.js 全栈应用，用户注册登录、预测比赛比分、AI 辅助预测、排行榜竞争。NextAuth 鉴权 + Prisma ORM + SQLite。
+        </p>
+        <div class="project-techs">
+          <span class="project-tech">Next.js 14</span>
+          <span class="project-tech">TypeScript</span>
+          <span class="project-tech">Prisma</span>
+          <span class="project-tech">NextAuth</span>
+          <span class="project-tech">Tailwind</span>
+        </div>
+        <span class="project-link" style="color:var(--text-muted);">开发中，即将上线</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="footer">
+    <p>© 2026 ZYY · 计算机科学与技术 · 热爱代码，追求卓越</p>
+  </footer>
+
+  <!-- ========== JavaScript ========== -->
+  <script>
+    // ===== 打字机效果 =====
+    (function() {
+      const el = document.getElementById('typewriter');
+      const words = ['计算机科学与技术', '前端开发', 'React / Next.js', '全栈实践者'];
+      let wordIdx = 1, charIdx = 0, isDeleting = false;
+
+      function tick() {
+        const current = words[wordIdx];
+        if (isDeleting) {
+          el.textContent = current.substring(0, charIdx - 1);
+          charIdx--;
+        } else {
+          el.textContent = current.substring(0, charIdx + 1);
+          charIdx++;
+        }
+
+        let speed = isDeleting ? 40 : 100;
+
+        if (!isDeleting && charIdx === current.length) {
+          speed = 2000; // 打完停顿
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          wordIdx = (wordIdx + 1) % words.length;
+          speed = 300;
+        }
+
+        setTimeout(tick, speed);
+      }
+
+      setTimeout(tick, 1000);
+    })();
+
+    // ===== 导航滚动高亮 =====
+    (function() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+          if (window.scrollY >= s.offsetTop - 100) {
+            current = s.getAttribute('id');
+          }
+        });
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+      });
+    })();
+
+    // ===== 汉堡菜单（预留） =====
+    document.querySelector('.hamburger').addEventListener('click', function() {
+      alert('菜单功能会在后续版本加入');
+    });
+  </script>
+</body>
+</html>
